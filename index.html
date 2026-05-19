@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <title>Linkit</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <button class="icon-btn" id="theme-btn" type="button" aria-label="Переключить тему" data-i18n-aria="toggleTheme">
+          ☀
+        </button>
+
+        <h1 class="app-title" data-i18n="appTitle">Мои закладки</h1>
+
+        <div class="header-actions">
+          <button class="lang-btn" id="lang-btn" type="button" aria-label="Switch language">
+            RU
+          </button>
+
+          <button class="icon-btn" id="close-btn" type="button" aria-label="Закрыть" data-i18n-aria="close">
+          ×
+          </button>
+        </div>
+      </header>
+
+      <div class="mode-switch">
+        <button class="mode-btn active" id="add-mode-btn" type="button" data-i18n="addMode">
+          Добавить
+        </button>
+
+        <button class="mode-btn" id="saved-mode-btn" type="button" data-i18n="savedMode">
+          Сохранённые
+        </button>
+      </div>
+
+      <main class="add-view">
+        <form class="bookmark-form">
+          <div class="form-group">
+            <label for="url-input" data-i18n="urlLabel">Ссылка</label>
+            <div class="input-row">
+              <input
+                id="url-input"
+                type="text"
+                placeholder="https://example.com"
+              >
+
+              <button class="secondary-btn" id="current-tab-btn" type="button" data-i18n="currentTab">
+                Текущая вкладка
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="title-input" data-i18n="titleLabel">Название</label>
+            <input
+              id="title-input"
+              type="text"
+              placeholder="Название страницы"
+              data-i18n-placeholder="titlePlaceholder"
+            >
+            <p class="field-warning hidden" id="title-warning" data-i18n="titleWarning">
+              Название получилось слишком длинным.
+            </p>
+          </div>
+
+          <div class="form-group">
+            <label for="comment-input" data-i18n="commentLabel">Комментарий</label>
+            <textarea
+              id="comment-input"
+              maxlength="200"
+              placeholder="Для чего нужна эта закладка?"
+              data-i18n-placeholder="commentPlaceholder"
+            ></textarea>
+
+            <p class="char-count">0/200</p>
+          </div>
+
+          <section class="screenshot-panel" aria-label="Скриншот страницы" data-i18n-aria="screenshotSection">
+            <div class="screenshot-preview" id="screenshot-preview">
+              <span data-i18n="screenshotPlaceholder">Скриншот появится здесь</span>
+            </div>
+
+            <div class="screenshot-actions">
+              <button class="screenshot-btn" id="screenshot-btn" type="button">
+                <span class="screenshot-main" data-i18n="screenshotButton">Скриншот сайта</span>
+                <span data-i18n="screenshotHint">Сделать снимок текущей вкладки</span>
+              </button>
+
+              <label class="upload-btn" for="image-input" data-i18n="uploadImage">
+                Выбрать изображение
+              </label>
+              <input id="image-input" type="file" accept="image/*">
+            </div>
+
+            <div class="crop-controls hidden" id="crop-controls">
+              <label>
+                <span data-i18n="zoomLabel">Масштаб</span>
+                <input id="crop-zoom" type="range" min="1" max="2.5" step="0.05" value="1">
+              </label>
+
+              <p class="crop-help" data-i18n="cropHelp">Потяните изображение в превью, чтобы выбрать область.</p>
+
+              <button class="clear-screenshot-btn" id="clear-screenshot-btn" type="button" data-i18n="clearImage">
+                Убрать изображение
+              </button>
+            </div>
+          </section>
+
+          <button class="save-btn" id="save-btn" type="submit" data-i18n="saveBookmark">
+            Сохранить закладку
+          </button>
+        </form>
+      </main>
+
+      <main class="saved-view hidden">
+        <div class="search-box">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Поиск по закладкам..."
+            data-i18n-placeholder="searchPlaceholder"
+          >
+        </div>
+
+        <ul class="bookmarks-list" id="bookmarks-list"></ul>
+      </main>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
